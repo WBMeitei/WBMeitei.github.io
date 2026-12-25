@@ -870,3 +870,33 @@ footer.entry-meta .meta-in {
   .maincontent img, .maincontent video, .maincontent iframe { max-width: 100%; }
   .maincontent img, .maincontent video { height: auto; }
 }
+
+/* Keep the main menu visible after the banner scrolls away. */
+nav.site-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+/* Centre each Skills row as a group. */
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.skills-grid::before, .skills-grid::after {
+  display: none;
+}
+
+/* Brief crossfade between pages on browsers that support it. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 160ms;
+    animation-timing-function: ease-in-out;
+  }
+}
